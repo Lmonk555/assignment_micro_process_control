@@ -65,7 +65,14 @@ static void MX_TIM2_Init(void);
 /* USER CODE BEGIN 0 */
 static void toggle_pa5(void)	{ HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_5); }
 static void toggle_pc9(void)	{ HAL_GPIO_TogglePin(GPIOC, GPIO_PIN_9); }
-static void one_shot(void)		{ HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, GPIO_PIN_SET); }
+static void one_shot_red(void)	{ HAL_GPIO_WritePin(TL1_A_GPIO_Port, TL1_A_Pin, 1);
+								  HAL_GPIO_WritePin(TL1_B_GPIO_Port, TL1_B_Pin, 1);
+								  HAL_GPIO_WritePin(TL2_A_GPIO_Port, TL2_A_Pin, 1);
+								  HAL_GPIO_WritePin(TL2_B_GPIO_Port, TL2_B_Pin, 1); }
+static void one_shot_off(void)	{ HAL_GPIO_WritePin(TL1_A_GPIO_Port, TL1_A_Pin, 0);
+								  HAL_GPIO_WritePin(TL1_B_GPIO_Port, TL1_B_Pin, 0);
+								  HAL_GPIO_WritePin(TL2_A_GPIO_Port, TL2_A_Pin, 0);
+								  HAL_GPIO_WritePin(TL2_B_GPIO_Port, TL2_B_Pin, 0); }
 /* USER CODE END 0 */
 
 /**
@@ -101,9 +108,10 @@ int main(void)
   MX_TIM2_Init();
   /* USER CODE BEGIN 2 */
   SCH_Init();
-  SCH_Add_Task(toggle_pa5, 0, 50);	/* 500 ms */
-  SCH_Add_Task(toggle_pc9, 0, 100);	/* 1 s    */
-  SCH_Add_Task(one_shot, 300, 0);	/* once after 3 s */
+  SCH_Add_Task(toggle_pa5, 0, 500);		/* 500 ms */
+  SCH_Add_Task(toggle_pc9, 0, 1000);	/* 1 s    */
+  SCH_Add_Task(one_shot_red, 3000, 0);	/* red on after 3s */
+  SCH_Add_Task(one_shot_off, 6000, 0);	/* red off after 6s */
   HAL_TIM_Base_Start_IT(&htim2);
   /* USER CODE END 2 */
 
