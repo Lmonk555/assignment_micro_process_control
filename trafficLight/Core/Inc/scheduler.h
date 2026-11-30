@@ -6,9 +6,11 @@
 #ifndef INC_SCHEDULER_H_
 #define INC_SCHEDULER_H_
 
+
+
+
+
 #include <stdint.h>
-
-
 
 
 
@@ -24,6 +26,8 @@
 #define ERROR_SCH_TOO_MANY_TASKS        1
 #define ERROR_SCH_CANNOT_DELETE_TASK    2
 extern uint8_t Error_code_G;
+
+
 
 void     SCH_Init(void);
 void     SCH_Update(void);
