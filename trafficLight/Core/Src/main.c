@@ -23,7 +23,9 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "scheduler.h"
-
+#include "software_timer.h"
+#include "button.h"
+#include "traffic_light.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -49,6 +51,10 @@ UART_HandleTypeDef huart2;
 
 /* USER CODE BEGIN PV */
 
+
+
+
+
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -63,16 +69,16 @@ static void MX_TIM2_Init(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-static void toggle_pa5(void)	{ HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_5); }
-static void toggle_pc9(void)	{ HAL_GPIO_TogglePin(GPIOC, GPIO_PIN_9); }
-static void one_shot_red(void)	{ HAL_GPIO_WritePin(TL1_A_GPIO_Port, TL1_A_Pin, 1);
-								  HAL_GPIO_WritePin(TL1_B_GPIO_Port, TL1_B_Pin, 1);
-								  HAL_GPIO_WritePin(TL2_A_GPIO_Port, TL2_A_Pin, 1);
-								  HAL_GPIO_WritePin(TL2_B_GPIO_Port, TL2_B_Pin, 1); }
-static void one_shot_off(void)	{ HAL_GPIO_WritePin(TL1_A_GPIO_Port, TL1_A_Pin, 0);
-								  HAL_GPIO_WritePin(TL1_B_GPIO_Port, TL1_B_Pin, 0);
-								  HAL_GPIO_WritePin(TL2_A_GPIO_Port, TL2_A_Pin, 0);
-								  HAL_GPIO_WritePin(TL2_B_GPIO_Port, TL2_B_Pin, 0); }
+
+
+
+
+
+
+
+
+
+
 /* USER CODE END 0 */
 
 /**
@@ -108,10 +114,15 @@ int main(void)
   MX_TIM2_Init();
   /* USER CODE BEGIN 2 */
   SCH_Init();
-  SCH_Add_Task(toggle_pa5, 0, 500);		/* 500 ms */
-  SCH_Add_Task(toggle_pc9, 0, 1000);	/* 1 s    */
-  SCH_Add_Task(one_shot_red, 3000, 0);	/* red on after 3s */
-  SCH_Add_Task(one_shot_off, 6000, 0);	/* red off after 6s */
+
+
+
+
+
+
+
+
+
   HAL_TIM_Base_Start_IT(&htim2);
   /* USER CODE END 2 */
 
@@ -120,8 +131,6 @@ int main(void)
   while (1)
   {
 	  SCH_Dispatch_Tasks();
-
-
   }
     /* USER CODE END WHILE */
 
@@ -220,9 +229,9 @@ static void MX_TIM2_Init(void)
 
   /* USER CODE END TIM2_Init 1 */
   htim2.Instance = TIM2;
-  htim2.Init.Prescaler = 7999;
+  htim2.Init.Prescaler = 6399;
   htim2.Init.CounterMode = TIM_COUNTERMODE_UP;
-  htim2.Init.Period = 9;
+  htim2.Init.Period = 99;
   htim2.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
   htim2.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
   if (HAL_TIM_Base_Init(&htim2) != HAL_OK)
