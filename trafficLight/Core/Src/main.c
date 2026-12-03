@@ -26,6 +26,11 @@
 #include "software_timer.h"
 #include "button.h"
 #include "traffic_light.h"
+#include "lcd.h"
+#include "dht20.h"
+#include "fsm_automatic.h"
+#include "fsm_manual.h"
+#include "fsm_tuning.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -79,6 +84,11 @@ static void MX_TIM2_Init(void);
 
 
 
+
+
+
+
+
 /* USER CODE END 0 */
 
 /**
@@ -116,6 +126,19 @@ int main(void)
   SCH_Init();
 
 
+
+
+
+
+  button_init();
+  lcd_init();
+  SCH_Add_Task(timerRun, 0, 1);              /* first */
+  SCH_Add_Task(button_read, 0, 1);
+  SCH_Add_Task(lcd_task, 0, 1);
+  SCH_Add_Task(dht20_trigger, 20, 200);
+  SCH_Add_Task(fsm_automatic_run, 0, 1);
+  SCH_Add_Task(fsm_manual_run, 0, 1);
+  SCH_Add_Task(fsm_tuning_run, 0, 1);
 
 
 
