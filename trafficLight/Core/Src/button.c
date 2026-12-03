@@ -43,8 +43,7 @@ void button_init(void)
 {
     for (uint8_t i = 0; i < NO_OF_BUTTONS; i++)
     {
-        // start from the real pin level: a button already held at power-up
-        // is not reported as a new press or long press
+        // start from the real pin level: a button already held at power-up is not reported as a new press or long press
         GPIO_PinState level = HAL_GPIO_ReadPin(buttons[i].port, buttons[i].pin);
         debounceButtonBuffer1[i] = level;
         debounceButtonBuffer2[i] = level;
@@ -58,7 +57,8 @@ void button_init(void)
 
 /* Scheduler task, period = 1 tick (10 ms). A level counts only when two
  * consecutive readings agree, so contact bounce (< 10 ms) and single-sample
- * noise are ignored. */
+ * noise are ignored.
+*/
 void button_read(void)
 {
     for (uint8_t i = 0; i < NO_OF_BUTTONS; i++)
